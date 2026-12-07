@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>古文明生命智慧：靈魂、能量、內氣與菌叢的四全之道</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice-cyan: #B9DCE3;
+    --ice-cyan-soft: #D7EAEF;
+    --celadon: #B7CCB4;
+    --ivory: #F6F3EC;
+    --oat: #DDD4C3;
+    --sand: #EAE0CE;
+    --cinnabar: #C85A44;
+    --ink: #1C1E21;
+    --ink-muted: #4A5056;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.25;
+    background-image: radial-gradient(rgba(28,30,33,0.06) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  /* Upper Menu */
+  .top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 60;
+    background: rgba(246, 243, 236, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(28, 30, 33, 0.08);
+  }
+
+  .brand-pill {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tool-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(28, 30, 33, 0.14);
+  }
+
+  .menu-btn {
+    background: transparent;
+    border: 1px solid rgba(28, 30, 33, 0.18);
+    color: var(--ink);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .menu-btn:hover, .menu-btn.active {
+    background: var(--ink);
+    color: var(--ivory);
+    border-color: var(--ink);
+  }
+
+  .menu-btn.accent-btn {
+    border-color: var(--cinnabar);
+    color: var(--cinnabar);
+    font-weight: 700;
+  }
+
+  .menu-btn.accent-btn:hover, .menu-btn.accent-btn.active {
+    background: var(--cinnabar);
+    color: var(--ivory);
+  }
+
+  /* Bottom-Left Navigation */
+  .bottom-left-nav {
+    position: fixed;
+    bottom: 24px;
+    left: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 60;
+    background: rgba(246, 243, 236, 0.94);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(28, 30, 33, 0.18);
+    box-shadow: 0 4px 16px rgba(28, 30, 33, 0.06);
+  }
+
+  .nav-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .nav-arrow:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  .nav-arrow:disabled {
+    opacity: 0.28;
+    cursor: not-allowed;
+  }
+
+  .page-counter {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    min-width: 68px;
+    text-align: center;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    height: 3px;
+    background: var(--cinnabar);
+    z-index: 61;
+    transition: width 0.3s ease;
+  }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    position: fixed;
+    top: 76px;
+    right: 24px;
+    width: min(440px, calc(100vw - 48px));
+    max-height: calc(100vh - 170px);
+    background: rgba(246, 243, 236, 0.97);
+    border: 1.5px solid var(--ink);
+    border-radius: 20px;
+    padding: 22px 24px;
+    z-index: 55;
+    box-shadow: 0 16px 40px rgba(28, 30, 33, 0.14);
+    overflow-y: auto;
+    transform: translateX(120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.25s ease;
+  }
+
+  .notes-drawer.open {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .notes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(28, 30, 33, 0.12);
+  }
+
+  .notes-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cinnabar);
+  }
+
+  .notes-close {
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--ink-muted);
+    padding: 2px 8px;
+  }
+
+  .notes-content {
+    font-size: 1.06rem;
+    line-height: 1.78;
+    color: var(--ink);
+  }
+
+  /* Slides */
+  .deck {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 92px 7vw 96px 7vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .bg-cyan {
+    background: linear-gradient(180deg, var(--ice-cyan) 0%, var(--ice-cyan-soft) 72%, var(--celadon) 100%);
+  }
+  .bg-ivory { background: var(--ivory); }
+  .bg-celadon-soft {
+    background: linear-gradient(135deg, var(--ivory) 0%, #EDF3EE 100%);
+  }
+
+  .tag-pill {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 6px 20px;
+    border-radius: 999px;
+    background: var(--ivory);
+    border: 1.5px solid var(--ink);
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cinnabar);
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.6rem, 4.8vw, 4.2rem);
+    line-height: 1.24;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    line-height: 1.28;
+    font-weight: 700;
+    margin-bottom: 26px;
+  }
+
+  .subtitle {
+    font-size: clamp(1.3rem, 2.1vw, 1.85rem);
+    line-height: 1.6;
+    color: var(--ink-muted);
+    max-width: 780px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    height: 100%;
+    max-height: 76vh;
+  }
+
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .card-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .cink-card {
+    background: var(--ivory);
+    border: 1.5px solid rgba(28, 30, 33, 0.16);
+    border-radius: 22px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 24px rgba(28, 30, 33, 0.04);
+  }
+
+  .cink-card.accent {
+    background: var(--ice-cyan-soft);
+    border-color: var(--ink);
+  }
+
+  .cink-card.warn {
+    background: #FDF5F2;
+    border-color: var(--cinnabar);
+  }
+
+  .card-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+
+  .accent-text { color: var(--cinnabar); }
+
+  .card-kpi {
+    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  .big-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .big-list li {
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    line-height: 1.45;
+    padding-left: 28px;
+    position: relative;
+  }
+
+  .big-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+  }
+
+  .img-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    max-height: 70vh;
+  }
+
+  .img-frame img {
+    max-width: 100%;
+    max-height: 66vh;
+    object-fit: contain;
+    border-radius: 18px;
+    border: 1.5px solid rgba(28, 30, 33, 0.16);
+    box-shadow: 0 12px 32px rgba(28, 30, 33, 0.08);
+    background: var(--ivory);
+  }
+
+  @media (max-width: 1080px) {
+    .section-menu { display: none; }
+    .tool-menu { border-left: none; padding-left: 0; margin-left: 0; }
+  }
+
+  @media (max-width: 860px) {
+    .split, .card-grid-2, .card-grid-4 {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      overflow-y: auto;
+    }
+    .img-frame img { max-height: 36vh; }
+    .slide { padding: 80px 24px 92px 24px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Upper Menu -->
+  <header class="top-nav">
+    <div class="brand-pill">
+      <span class="brand-dot"></span>
+      <span>古文明生命智慧 · 四全之道</span>
+    </div>
+    <div class="nav-right">
+      <nav class="section-menu" id="sectionMenu">
+        <button class="menu-btn active" data-goto="0">封面</button>
+        <button class="menu-btn" data-goto="1">破題</button>
+        <button class="menu-btn" data-goto="4">靈魂</button>
+        <button class="menu-btn" data-goto="6">能量</button>
+        <button class="menu-btn" data-goto="8">內氣</button>
+        <button class="menu-btn" data-goto="10">菌叢</button>
+        <button class="menu-btn" data-goto="12">實踐</button>
+      </nav>
+      <div class="tool-menu">
+        <button class="menu-btn accent-btn" id="notesBtn">講稿</button>
+        <button class="menu-btn" id="fsBtn">全螢幕</button>
+      </div>
+    </div>
+  </header>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="演講講稿">
+    <div class="notes-header">
+      <span class="notes-title" id="notesTitle">第 01 頁講稿</span>
+      <button class="notes-close" id="notesClose" aria-label="關閉講稿">✕</button>
+    </div>
+    <div class="notes-content" id="notesContent"></div>
+  </aside>
+
+  <!-- Slides -->
+  <main class="deck" id="deck">
+
+    <!-- Slide 1: Cover -->
+    <section class="slide bg-cyan active" data-note="歡迎來到這場跨越千年古文明與現代生命科學的整體對話。我們將從「靈魂、能量、內氣、菌叢」四個維度，重新找回失落的整體生命地圖。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">古文明生命智慧</span>
+          <h1>四全之道</h1>
+          <p class="subtitle">跨越千年古文明與現代生命科學的整體對話</p>
+          <p style="margin-top: 28px; font-family: 'Noto Serif TC', serif; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 700; color: var(--ink); letter-spacing: 0.08em;">作者：西也阿中</p>
+          <p style="margin-top: 8px; font-family: 'Noto Serif TC', serif; font-size: clamp(0.95rem, 1.3vw, 1.15rem); font-weight: 500; color: var(--ink-muted); letter-spacing: 0.1em;">「靈魂、能量、內氣、菌叢」四全之道</p>
+        </div>
+        <div class="img-frame">
+          <img src="images/slide_1_1.jpg" alt="古文明生命智慧封面">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide bg-ivory" data-note="Graham Hancock 在《遠古啟示錄》指出，遍布全球的金字塔與巨石遺址精準對齊天文星象與地脈。Ibrahim Karim 的「生物幾何（BioGeometry）」揭示古文明透過建築比例調校生命共振場。而古中醫在沒有顯微鏡的年代，已完整描繪氣化結構與經絡網絡。為什麼古人知道這麼多，現代人卻遺忘了？">
+      <div class="split">
+        <div>
+          <span class="tag-pill">破題一 · 被遺忘的高峰</span>
+          <h2>古人知道這麼多，<br>為何我們遺忘了？</h2>
+          <ul class="big-list">
+            <li>金字塔與巨石：對齊天文與地脈</li>
+            <li>生物幾何：以比例調校共振場</li>
+            <li>古中醫：無儀器卻繪出經絡網絡</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/slide_2_1.jpg" alt="遠古高峰與共振">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide bg-celadon-soft" data-note="現代系統擅長「分科」：情緒歸心理、疲勞歸睡眠、腸胃歸消化。過度依賴外部儀器，讓我們逐漸關閉對內在覺察與環境共振的感官。古文明的提問方式完全不同：不是問「哪顆螺絲壞了」，而是問「整個系統哪裡失衡了」。">
+      <span class="tag-pill">破題二 · 認知轉向</span>
+      <h2>換取局部精準，卻遺失整體地圖</h2>
+      <div class="card-grid-2">
+        <div class="cink-card">
+          <div class="card-title">現代分科拆解</div>
+          <p class="card-kpi">心理 / 睡眠 / 筋骨 / 腸胃<br>問：<strong>「哪顆螺絲壞了？」</strong></p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">古文明整體共振</span></div>
+          <p class="card-kpi">身心與天地同步<br>問：<strong>「系統哪裡失衡了？」</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide bg-ivory" data-note="「四全之道」是生命整合的四重維度：靈魂（Soul）是意識、意義與存在方向；能量（Energy）是天地頻率、聲波共振與細胞動能；內氣（Qi）是氣化經絡、肌筋膜張力與自律調節；菌叢（Microbiome）則是人菌共生與微觀內在土壤。">
+      <span class="tag-pill">總覽架構</span>
+      <h2>四全之道：生命的四重維度</h2>
+      <div class="card-grid-4">
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">01</span> 靈魂 Soul</div>
+          <p class="card-kpi">意識、意義與存在方向</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">02</span> 能量 Energy</div>
+          <p class="card-kpi">天地頻率、聲波共振與細胞動能</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">03</span> 內氣 Qi</div>
+          <p class="card-kpi">氣化經絡、筋膜張力與自律調節</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">04</span> 菌叢 Microbiome</div>
+          <p class="card-kpi">人菌共生與微觀內在土壤</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide bg-celadon-soft" data-note="古埃及以「心臟與羽毛稱重」象徵內在清明與良知平衡；古希臘的 Psyche 既是靈魂，也是「呼吸」與「心智」；藏醫則一針見血指出，一切疾病的根本源頭，來自人類的「我執」與「貪、嗔、癡」三毒。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">第一全 · 靈魂與病源</span>
+          <h2>超越肉身的意識座標</h2>
+          <ul class="big-list">
+            <li><strong>古埃及</strong>：心臟與羽毛稱重</li>
+            <li><strong>古希臘</strong>：Psyche ＝ 靈魂與呼吸</li>
+            <li><strong>藏醫洞察</strong>：病源於我執與三毒</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/slide_5_1.jpg" alt="靈魂與意識座標">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide bg-ivory" data-note="現代文明靈魂最根本的弊病有二：第一是「七十億人的我執幻覺」，資訊爆炸但腦神經演化頻寬有限，大腦被迫靠我執與預設模式網絡（DMN）簡化世界，將貪嗔癡放大成無數自我泡泡。第二是「副交感迷走神經普遍失調」，長期卡在防禦警戒模式，失去安全感與深度連結，導致二元衝突不斷、看不透全貌。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">靈魂的現代診斷</span>
+          <h2>為何我們看不透全貌？</h2>
+          <ul class="big-list">
+            <li><strong>我執泡泡</strong>：DMN 簡化世界，放大對立</li>
+            <li><strong>迷走失調</strong>：神經卡在長期防禦警戒</li>
+            <li><strong>結果</strong>：失去安全感與整體視野</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/slide_6_1.jpg" alt="我執幻覺與迷走神經失調">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide bg-celadon-soft" data-note="古印度稱生命根本動能為 Prana，隨呼吸與作息流轉；中醫與道家講究日出而作、日入而息的陰陽消長與四時節律。核心洞察在於：能量不是 24 小時無止境燃燒，而是有收有放的潮汐。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">第二全 · 能量與節律</span>
+          <h2>順應天地的生命潮汐</h2>
+          <ul class="big-list">
+            <li><strong>古印度 Prana</strong>：隨呼吸流轉的動能</li>
+            <li><strong>道家中醫</strong>：陰陽消長與四時節律</li>
+            <li><strong>本質</strong>：有收有放，非無止境燃燒</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/slide_7_1.jpg" alt="能量與生命潮汐">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide bg-ivory" data-note="能量的現代轉譯包含三層：腦波與生理時鐘對頻地球舒曼共振（Schumann Resonance）與太陽晝夜週期；梵咒與吟誦（Mantra）透過低頻聲波在鼻竇、胸腔與骨骼共鳴，直接安撫迷走神經；此外，現代加工食品空有熱量（Calories）卻缺乏生命能量（Energy），粒線體真正需要的是原型活性養分。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">能量的現代轉譯</span>
+          <h2>不只是熱量，<br>更是頻率與共振</h2>
+          <ul class="big-list">
+            <li><strong>天地對頻</strong>：舒曼共振與晝夜週期</li>
+            <li><strong>聲波安撫</strong>：低頻吟誦共振迷走神經</li>
+            <li><strong>食物悖論</strong>：空熱量 ≠ 粒線體能量</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/slide_8_1.jpg" alt="頻率與聲波共振">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide bg-celadon-soft" data-note="古中醫認為人體不是靜態零件拼裝，而是氣的升降出入、聚散轉化之動態氣化結構，十二正經與奇經八脈「內屬於臟腑，外絡於肢節」。古印度的脈輪（Chakra）與氣脈（Nadi）沿脊柱中軸分布，呼應任督二脈與神經叢、內分泌腺體。兩者共同核心正是《黃帝內經》：「通則不痛，痛則不通」。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">第三全 · 古文明的內氣</span>
+          <h2>氣化經絡與脈輪系統</h2>
+          <ul class="big-list">
+            <li><strong>氣化結構</strong>：升降出入的動態系統</li>
+            <li><strong>經絡脈輪</strong>：中軸樞紐與全身立體網</li>
+            <li><strong>共同核心</strong>：「通則不痛，痛則不通」</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/slide_9_1.jpg" alt="經絡與脈輪系統">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide bg-ivory" data-note="古人說的調氣，用現代科學來看，就是精準調校兩大系統：一是「腹側迷走神經（Ventral Vagus Nerve）」，主導安全感、社交連結與深度修復，深長吐氣就能直接啟動；二是「肌筋膜結構（Myofascial Structure）」，包覆全身肌肉與器官的連續立體張力網。現場可以立刻體驗：吸氣 4 秒、吐氣 8 秒。">
+      <span class="tag-pill">內氣的現代轉譯</span>
+      <h2>回復肌筋膜與腹側迷走神經</h2>
+      <div class="card-grid-2">
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">腹側迷走神經</span></div>
+          <p class="card-kpi">安全感、社交連結與深度修復<br><strong>現場體驗：吸氣 4 秒 → 吐氣 8 秒</strong></p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">肌筋膜張力網</span></div>
+          <p class="card-kpi">全身連續立體結構<br>一處緊繃，引發全身代償</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide bg-celadon-soft" data-note="以細胞與基因數量而言，「人其實就是菌」的共生載體。中醫稱脾胃為「後天之本」，直指中焦生態對整體健康的根基；而味噌、泡菜、酸奶、酒釀與在地時令原型食材，正是全球長壽古文明的共同語言。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">第四全 · 菌叢的直覺智慧</span>
+          <h2>以數而言，人其實就是菌</h2>
+          <ul class="big-list">
+            <li><strong>人菌共生</strong>：微觀內在生態載體</li>
+            <li><strong>後天之本</strong>：脾胃是整體健康根基</li>
+            <li><strong>發酵智慧</strong>：長壽古文明的共同語言</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/slide_11_1.jpg" alt="人菌共生與發酵智慧">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide bg-ivory" data-note="腸道菌透過迷走神經與代謝產物構成「腸腦軸（Gut-Brain Axis）」，與大腦即時對話並深度參與免疫與神經傳導物質調控。然而現代醫學過度依賴與濫用抗生素（特別在台灣及部分地區相當普遍），無差別清除共生菌群，重創腸道生態多樣性，進而動搖免疫、代謝與情緒穩定。">
+      <span class="tag-pill">菌叢的現代轉譯</span>
+      <h2>腸腦軸與抗生素危機</h2>
+      <div class="card-grid-2">
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">腸腦軸</span> 第二大腦</div>
+          <p class="card-kpi">透過迷走神經與代謝產物<br>即時調控免疫與情緒</p>
+        </div>
+        <div class="cink-card warn">
+          <div class="card-title"><span class="accent-text">警訊</span> 抗生素濫用</div>
+          <p class="card-kpi">無差別清除共生菌群<br>動搖免疫、代謝與情緒穩定</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide bg-celadon-soft" data-note="四全之間沒有任何一層是孤島：靈魂的焦慮與我執會影響內氣（呼吸淺短、迷走神經緊繃）；內氣與節律失衡會拖累能量（粒線體負荷、睡眠破碎）；能量低落與壓力荷爾蒙會改變菌叢；菌叢失衡又經由腸腦軸回傳大腦放大焦慮。但好消息是：從任何一個節點開始修復，全身都會正向共振。">
+      <span class="tag-pill">四全交匯</span>
+      <h2>沒有任何一層是孤島</h2>
+      <div class="cink-card accent" style="max-width: 920px;">
+        <ul class="big-list">
+          <li><strong>靈魂焦慮</strong> → 影響內氣（呼吸淺短、迷走緊繃）</li>
+          <li><strong>內氣失衡</strong> → 拖累能量（睡眠破碎、粒線體負荷）</li>
+          <li><strong>能量低落</strong> → 改變菌叢 → 腸腦軸回傳放大焦慮</li>
+          <li><strong class="accent-text">正向共振</strong>：從任一節點修復，全身同步回穩</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Slide 14 -->
+    <section class="slide bg-ivory" data-note="把四全之道帶回每一天：養靈魂，每天 5 分鐘靜觀或書寫，退後一步鬆開我執泡泡；養能量，早晨接觸自然光、夜晚減少藍光，親近真實原型食物；養內氣，刻意拉長吐氣、溫和伸展與低頻吟誦，回復肌筋膜與腹側迷走神經彈性；養菌叢，多樣化原型蔬果與天然發酵食物，慎用抗生素。">
+      <span class="tag-pill">日常實踐</span>
+      <h2>把四全之道帶回每一天</h2>
+      <div class="card-grid-4">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">01</span> 養靈魂</div>
+          <p class="card-kpi">每日 5 分鐘靜觀書寫，鬆開我執</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">02</span> 養能量</div>
+          <p class="card-kpi">晨光節律、減藍光、吃原型食物</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">03</span> 養內氣</div>
+          <p class="card-kpi">拉長吐氣、溫和伸展、低頻吟誦</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">04</span> 養菌叢</div>
+          <p class="card-kpi">多樣蔬果、發酵食物、慎用抗生素</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 15 -->
+    <section class="slide bg-celadon-soft" data-note="生命的意義，不在捲進現代人類「我執幻覺」製造的無止境二元對立。梵文「慈悲（Karuna）」的真義不只是感同身受，而是「拔苦」——真正幫助弱勢族群明白如何從痛苦懸崖邊「拔」身脫離苦難的漩渦。這是每個人在輪迴這一世，上天神明給予每個人的功課。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">生命的終極意義</span>
+          <h2>走出我執，回到「拔苦」</h2>
+          <ul class="big-list">
+            <li>超越我執製造的二元對立</li>
+            <li><strong>Karuna 慈悲</strong>：真正助人拔離苦難</li>
+            <li>此生輪迴的共同功課</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/slide_15_1.jpg" alt="平等慈悲與拔苦">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 16 -->
+    <section class="slide bg-cyan" data-note="結語：從過度向外追尋（Outbound），轉回喚醒內在的 Soul 與 God。呼應 Amit Ray 與 Banani Ray 著作《Awakening Inner Guru: The Path of Realizing the God Within》，願我們都在四全之道中回到完整。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">結語 · 回到完整</span>
+          <h1>喚醒內在導師</h1>
+          <p class="subtitle">Awakening Inner Guru<br>從過度向外追尋，轉回喚醒內在的 Soul 與 God</p>
+        </div>
+        <div class="img-frame">
+          <img src="images/slide_16_1.jpg" alt="喚醒內在導師">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom-Left Navigation -->
+  <div class="bottom-left-nav">
+    <button class="nav-arrow" id="prevBtn" aria-label="上一頁">←</button>
+    <span class="page-counter" id="pageCounter">01 / 16</span>
+    <button class="nav-arrow" id="nextBtn" aria-label="下一頁">→</button>
+  </div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const pageCounter = document.getElementById('pageCounter');
+  const progressBar = document.getElementById('progressBar');
+  const menuBtns = Array.from(document.querySelectorAll('.menu-btn[data-goto]'));
+  const fsBtn = document.getElementById('fsBtn');
+  const notesBtn = document.getElementById('notesBtn');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesClose = document.getElementById('notesClose');
+  const notesTitle = document.getElementById('notesTitle');
+  const notesContent = document.getElementById('notesContent');
+
+  let current = 0;
+  const total = slides.length;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+
+    const curStr = String(current + 1).padStart(2, '0');
+    const totStr = String(total).padStart(2, '0');
+    pageCounter.textContent = `${curStr} / ${totStr}`;
+    progressBar.style.width = `${((current + 1) / total) * 100}%`;
+
+    notesTitle.textContent = `第 ${curStr} 頁講稿`;
+    notesContent.innerHTML = `<p>${slides[current].dataset.note || ''}</p>`;
+
+    let activeSection = 0;
+    menuBtns.forEach(btn => {
+      const target = Number(btn.dataset.goto);
+      if (current >= target) activeSection = target;
+    });
+    menuBtns.forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.goto) === activeSection);
+    });
+  }
+
+  function go(idx) {
+    current = Math.max(0, Math.min(total - 1, idx));
+    render();
+  }
+
+  function toggleNotes() {
+    const isOpen = notesDrawer.classList.toggle('open');
+    notesBtn.classList.toggle('active', isOpen);
+  }
+
+  function toggleFullscreen() {
+    const docEl = document.documentElement;
+    const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (req) {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        req.call(docEl).catch(() => toggleZenMode());
+      } else {
+        exit?.call(document);
+      }
+    } else {
+      toggleZenMode();
+    }
+  }
+
+  function toggleZenMode() {
+    const zen = document.body.classList.toggle('zen-mode');
+    fsBtn.textContent = zen ? '恢復選單' : '全螢幕';
+    document.querySelector('.brand-pill').style.display = zen ? 'none' : 'flex';
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    fsBtn.textContent = document.fullscreenElement ? '退出全螢幕' : '全螢幕';
+  });
+  document.addEventListener('webkitfullscreenchange', () => {
+    fsBtn.textContent = document.webkitFullscreenElement ? '退出全螢幕' : '全螢幕';
+  });
+
+  prevBtn.addEventListener('click', () => go(current - 1));
+  nextBtn.addEventListener('click', () => go(current + 1));
+  notesBtn.addEventListener('click', toggleNotes);
+  notesClose.addEventListener('click', toggleNotes);
+  fsBtn.addEventListener('click', toggleFullscreen);
+
+  menuBtns.forEach(btn => {
+    btn.addEventListener('click', () => go(Number(btn.dataset.goto)));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      go(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      go(current - 1);
+    } else if (e.key.toLowerCase() === 'n') {
+      toggleNotes();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    }
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (diff < -50) go(current + 1);
+    if (diff > 50) go(current - 1);
+  }, { passive: true });
+
+  render();
+</script>
+</body>
+</html>
